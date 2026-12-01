@@ -14,7 +14,7 @@ jobs:
             - name: Checkout Repository
               uses: actions/checkout@v4
             - name: Print Messages
-              run: echo "Hello from Vishal Sharma"
+              run: command doesn't exist
             - name: Current working Directory
               run: pwd
 
