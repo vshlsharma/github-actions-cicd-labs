@@ -1,0 +1,21 @@
+name: Day 1 - GitHub Actions Fundamentals
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+    workflow_dispatch:
+jobs:
+    Fundamentals:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+            - name: Print Messages
+              run: echo "Hello from Vishal Sharma"
+            - name: Current working Directory
+              run: pwd
+
+
