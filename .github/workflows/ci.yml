@@ -32,7 +32,7 @@ jobs:
             - name: Build Application
               run: |
                 echo "the application name is: $APP_name" 
-                echo "And the application env is: $App_env"
+                echo "And the application env is: $App_Env"
                 ./scripts/build.sh
     
 
