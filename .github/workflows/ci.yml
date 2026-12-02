@@ -1,0 +1,37 @@
+name: Real CI PipeLine DAY2
+env:
+    APP_name: GitHub real CI Pipeline
+    App_Env: Production
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+jobs:
+    test:
+        name: Test
+        runs-on: ubuntu_latest
+        
+        steps:
+            - name: chekout repository
+              uses: actions/checkout@v4
+            - name: Run Tests
+              run: ./scripts/test.sh
+    build:
+        name: Build
+        runs-on: ubuntu-latest
+        # here needs: test means dont start build job untill test job completed successfully
+        needs: test
+
+        steps:
+            - name: checkout repository
+              uses: actions/checkout@v4
+            - name: Build Application
+              run: |
+                echo "the application name is: $APP_name" 
+                echo "And the application env is: $App_env"
+                ./scripts/build.sh
+    
+
