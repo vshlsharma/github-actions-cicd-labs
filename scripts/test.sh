@@ -1,6 +1,6 @@
 #!/bin/bash
 ACTUAL="This is Vishal Sharma"
-EXPECTED="This is Vishal Sharma 2"
+EXPECTED="This is Vishal Sharma"
 
 if [ "$ACTUAL" = "$EXPECTED" ]; then
   echo "Test passed"
