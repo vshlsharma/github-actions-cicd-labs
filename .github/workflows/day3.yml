@@ -39,13 +39,13 @@ jobs:
       - name: Show configuration
         run: |
          echo " Application name is: ${{ vars.APP_NAME }} "
-         echo " Envirnment is: ${{ vars.Envirnment }} "
+         echo " Envirnment is: ${{ vars.ENVIRONMENT }} "
     
     #we will print here push messages
       - name: Push message print
         run: |
-         if: github.event_name =='push' 
-         runs : echo "This workflow is triggered by push"
+         if: github.event_name == 'push'
+        run: echo "This workflow was triggered by a push"
 
 
 
