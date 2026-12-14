@@ -1,0 +1,26 @@
+name: Reusable build 
+
+on: 
+  workflow_call: 
+    inputs:
+      artifact-name:
+        description: Name of the build artifact
+        required: true
+        type: string
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Run Build
+        run: ./scripts/build.sh
+      - name: Upload Build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: build/
+
+

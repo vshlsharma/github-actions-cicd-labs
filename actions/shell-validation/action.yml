@@ -1,0 +1,26 @@
+name: Shell validation
+description: Reusable shell validation for the CI/CD lab
+
+inputs:
+  app-name:
+    description: Application name
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Show Application
+      shell: bash
+      run: echo "validating ${{ inputs.app-name }}"
+    - name: Show Bash version
+      shell: bash
+      run: bash -version
+    - name: run test script
+      shell: bash
+      run: ./scripts/test.sh
+    - name: Validation complete
+      shell: bash
+      run: echo "Validation is completed"
+
+      
+ 
