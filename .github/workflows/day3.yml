@@ -21,7 +21,7 @@ jobs:
     #we will implement here ki secrete is there or not 
       - name: secrete validation
         env:
-          DEMO_TOKEN: ${{ secretes.DEMO_TOKEN }}
+          DEMO_TOKEN: ${{ secrets.DEMO_TOKEN }}
         run: |
          if [ -n $DEMO_TOKEN ]; then
           echo "Demo tocken is there "
