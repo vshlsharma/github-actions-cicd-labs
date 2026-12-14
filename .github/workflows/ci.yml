@@ -3,9 +3,9 @@ env:
     APP_name: GitHub real CI Pipeline
     App_Env: Production
 on:
-    push:
-        branches:
-            - main
+    #push:
+        #branches:
+            #- main
     pull_request:
         branches:
             - main
