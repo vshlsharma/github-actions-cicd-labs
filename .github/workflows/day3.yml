@@ -1,0 +1,35 @@
+name: Day3 - Advanced Github Actions
+on: 
+  push: 
+    branches: 
+      - main
+  pull_request: 
+    branches: 
+      - main
+  workflow_dispatch: 
+permissions: 
+  contents: read
+env:
+  APP_NAME: ${{vars.APP_NAME}}
+  ENVIRNMENT: ${{vars.ENVIRNMENT}}
+jobs:
+  workflow_info:
+    name: Workflow information
+    runs-on: ubuntu-latest
+
+    steps:
+    #we will implement here ki secrete is there or not 
+      - name: secrete validation
+        env:
+          DEMO_TOKEN: ${{secrete.DEMO_TOKEN}}
+        run: |
+         if [ -n $DEMO_TOKEN ]; then
+          echo "Demo tocken is there "
+         else
+          echo "Demo tocken is missing"
+          exit 1
+         fi
+
+
+
+
