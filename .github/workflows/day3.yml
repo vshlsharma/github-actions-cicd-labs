@@ -43,8 +43,7 @@ jobs:
     
     #we will print here push messages
       - name: Push message print
-        run: |
-         if: github.event_name == 'push'
+        if: github.event_name == 'push'
         run: echo "This workflow was triggered by a push"
 
 
