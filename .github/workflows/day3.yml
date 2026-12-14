@@ -3,6 +3,7 @@ on:
   push: 
     branches: 
       - main
+      - feature/day3-actions
   pull_request: 
     branches: 
       - main
@@ -45,7 +46,7 @@ jobs:
         run: |
          if: github.event_name =='push' 
          runs : echo "This workflow is triggered by push"
-         
+
 
 
 
