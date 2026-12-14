@@ -29,6 +29,19 @@ jobs:
           echo "Demo tocken is missing"
           exit 1
          fi
+    #we will print here github info
+      - name: Show Github information
+        run: |
+         echo "Repository name is : ${{ github.repository }} "
+         echo "Event is: ${{ github.event_name }} "
+    #we will print here variables
+      - name: Show configuration
+        run: |
+         echo " Application name is: ${{ vars.APP_NAME }} "
+         echo " Envirnment is: ${{ vars.Envirnment }} "
+
+
+
 
 
 
