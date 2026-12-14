@@ -10,8 +10,8 @@ on:
 permissions: 
   contents: read
 env:
-  APP_NAME: ${{vars.APP_NAME}}
-  ENVIRNMENT: ${{vars.ENVIRNMENT}}
+  APP_NAME: ${{ vars.APP_NAME }}
+  ENVIRNMENT: ${{ vars.ENVIRNMENT }}
 jobs:
   workflow_info:
     name: Workflow information
@@ -21,7 +21,7 @@ jobs:
     #we will implement here ki secrete is there or not 
       - name: secrete validation
         env:
-          DEMO_TOKEN: ${{secretes.DEMO_TOKEN}}
+          DEMO_TOKEN: ${{ secretes.DEMO_TOKEN }}
         run: |
          if [ -n $DEMO_TOKEN ]; then
           echo "Demo tocken is there "
