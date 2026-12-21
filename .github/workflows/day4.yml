@@ -1,0 +1,27 @@
+name: Day 4 - Docker and AWS CD
+
+on:
+    push:
+        branches:
+            - main
+            - feature/day4-docker-aws
+    workflow_dispatch:
+        
+permissions:
+  contents: read
+  id-token: write
+  
+jobs:
+    aws-authentication:
+        name: Authenticate to AWS
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+            - name: Configure AWS Credentials
+              uses: aws-actions/configure-aws-credentials@v5
+              with:
+                  role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+                  aws-region: ${{ vars.AWS_REGION }}
+            - name: Verify AWS Authentication
+              run: aws sts get-caller-identity
