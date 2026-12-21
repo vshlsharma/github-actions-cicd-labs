@@ -35,10 +35,14 @@ jobs:
                     .
             - name: Tag Docker Image
               run: |
-                  docker tag {{ vars.ECR_REPOSITORY }}:${{ github.sha }} ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+                  docker tag \
+                     ${{ vars.ECR_REPOSITORY }}:${{ github.sha }} \
+                     ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
             - name: Push Docker Image to Amazon ECR
               run: |
-                  docker push ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+                  docker push \
+                    ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+
             - name: Deployment Summary
               run: |
                   echo "Docker image successfully pushed to Amazon ECR"
